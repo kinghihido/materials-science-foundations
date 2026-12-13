@@ -307,5 +307,27 @@ window.MathJax = {
   mark();
 })();
 </script>
+<style>
+#jdc-focus-toggle{position:fixed;top:50%;transform:translateY(-50%);left:calc(max(28px,(100vw - 1200px)/2 + 28px) + 230px);width:20px;height:56px;border:0;border-radius:0 10px 10px 0;background:#d8a657;color:#101418;font:12px/1 'Noto Serif SC','Songti SC','SimSun',serif;cursor:pointer;z-index:60;display:none;align-items:center;justify-content:center;box-shadow:2px 0 10px rgba(0,0,0,.4);transition:left .25s ease;padding:0}
+#jdc-focus-toggle:hover{filter:brightness(1.12)}
+@media(min-width:961px){
+  #jdc-focus-toggle{display:flex}
+  body.jdc-focus .notes-layout{grid-template-columns:1fr}
+  body.jdc-focus .notes-toc{display:none}
+  body.jdc-focus #jdc-focus-toggle{left:0}
+}
+</style>
+<button id="jdc-focus-toggle" type="button"></button>
+<script>
+(function(){
+  var b=document.getElementById('jdc-focus-toggle'),KEY='jdc.focus',on=false;
+  try{on=localStorage.getItem(KEY)==='1';}catch(e){}
+  function apply(){document.body.classList.toggle('jdc-focus',on);b.textContent=on?'»':'«';b.title=on?'展开侧栏（\\）':'收起侧栏，专注阅读（\\）';b.setAttribute('aria-label',b.title);}
+  function toggle(){on=!on;try{localStorage.setItem(KEY,on?'1':'0');}catch(e){}apply();}
+  apply();
+  b.addEventListener('click',toggle);
+  document.addEventListener('keydown',function(e){if(e.key==='\\'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;e.preventDefault();toggle();}});
+})();
+</script>
 </body>
 </html>
