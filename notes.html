@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>要点笔记 · 相图与扩散 · 材料科学基础</title>
+<meta name="description" content="材料科学基础第 5 章相图与固体扩散八讲要点笔记：相律与 Clapeyron 方程、二元三相平衡与 Fe-Fe3C、三元相图空间结构、四相平衡、相图热力学与 CALPHAD、Fick 定律、扩散微观理论、Kirkendall 效应。逐条要点 + 公式。">
+<meta property="og:title" content="要点笔记 · 相图与扩散 · 材料科学基础">
+<meta property="og:description" content="相图五讲 + 扩散三讲，八段逐条要点笔记，公式独立成块，可直接照抄。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kinghihido.github.io/materials-science-foundations/notes.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/notes.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="notes-body">
+<header class="topbar notes-topbar">
+  <a class="brand" href="index.html" aria-label="材料科学基础 课件放映室">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 5 42 14.5v19L24 43 6 33.5v-19L24 5Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M6 14.5 24 24l18-9.5M24 24v19" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <circle cx="24" cy="24" r="2.6" fill="currentColor"/>
+      <circle cx="6" cy="14.5" r="2" fill="currentColor" opacity=".8"/>
+      <circle cx="42" cy="14.5" r="2" fill="currentColor" opacity=".8"/>
+      <circle cx="24" cy="43" r="2" fill="currentColor" opacity=".8"/>
+    </svg>
+    <span class="brand-text"><b>材料科学基础</b><i>要点笔记</i></span>
+  </a>
+  <nav class="topnav">
+    <a href="index.html#chapters">章节目录</a>
+    <a href="viewer.html#/00/1">课件放映</a>
+    <a href="quiz.html">章节自测</a>
+    <a class="on" href="notes.html" aria-current="page">要点笔记</a>
+  </nav>
+  <a class="gh-link" href="https://github.com/kinghihido/materials-science-foundations" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+</header>
+
+<main>
+  <section class="notes-hero">
+    <div class="notes-hero-bg" aria-hidden="true"></div>
+    <div class="wrap notes-hero-inner">
+      <p class="kicker">Phase Diagrams &amp; Diffusion · 八讲梳理</p>
+      <h1>相图与扩散<br><span>要点笔记</span></h1>
+      <p class="lede">相图五讲、扩散三讲，每讲一段<b>逐条要点</b>：只留原理与公式，空话删尽。公式独立成块，可直接照抄进笔记本。</p>
+      <dl class="notes-stats">
+        <div><dt>讲次</dt><dd><b>8</b><span>讲</span></dd></div>
+        <div><dt>板块</dt><dd><b>2</b><span>相图 · 扩散</span></dd></div>
+        <div><dt>要点</dt><dd><b>82</b><span>条</span></dd></div>
+        <div><dt>公式</dt><dd><b>23</b><span>组</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap notes-layout">
+    <aside class="notes-toc" aria-label="笔记目录">
+      <div class="notes-toc-card">
+        <p class="kicker">Contents</p>
+        <p class="notes-toc-group">相图 · 5 讲</p>
+        <ol>
+          <li><a href="#n1"><i>01</i>热力学基础 · 相律 · 匀晶</a></li>
+          <li><a href="#n2"><i>02</i>二元三相 · Fe–Fe₃C</a></li>
+          <li><a href="#n3"><i>03</i>三元成分与空间结构</a></li>
+          <li><a href="#n4"><i>04</i>三元四相平衡</a></li>
+          <li><a href="#n5"><i>05</i>相图热力学与计算</a></li>
+        </ol>
+        <p class="notes-toc-group">扩散 · 3 讲</p>
+        <ol>
+          <li><a href="#n6"><i>06</i>Fick 定律与方程解</a></li>
+          <li><a href="#n7"><i>07</i>扩散机制与微观理论</a></li>
+          <li><a href="#n8"><i>08</i>Kirkendall 与互扩散</a></li>
+        </ol>
+      </div>
+    </aside>
+
+    <div class="notes-sections">
+
+      <section class="note-card" id="n1">
+        <div class="note-head">
+          <span class="note-num">01</span>
+          <h2>热力学基础、相律与二元匀晶相图</h2>
+          <span class="note-src">相图-1st · 41 页</span>
+        </div>
+        <ul class="note-points">
+          <li><b>相图</b>：体系相平衡后，强度变量（T、p、成分）轨迹的几何表达；凝聚态恒压，常用 T–x 图</li>
+          <li>热力学基本方程（一二定律联合）及其导出的 dG 式，是相平衡分析的出发点</li>
+          <li><b>吉布斯-杜亥姆方程</b>：恒温恒压下，C 组元系只有 C−1 个独立化学势</li>
+          <li><b>相律</b>：F 为自由度，C 为组元数，Φ 为平衡相数；恒压时去掉压力一项</li>
+          <li>相律只定性给出相图中点、线、区的类型，不给具体位置</li>
+          <li>单元 p-T 图：单相为面（F=2）、两相为线（F=1）、三相为点（F=0），最多三相共存</li>
+          <li>两相线斜率由 <b>Clapeyron 方程</b>决定：固-液线 ΔV 小、近似竖直；水的熔化线斜率为负（冰体积大）</li>
+          <li><em>外延规则</em>：任一两相线外延必进入第三相区</li>
+          <li>二元匀晶图：液、固态无限互溶；液相线/固相线一对共轭线围成透镜状两相区</li>
+          <li>恒温连接线两端 = 两平衡相成分；两相相对量用<b>杠杆定律</b>（源于质量守恒，非平衡也能用）</li>
+          <li>液固相线最低共同点常伴随固态互溶间隙；最高共同点常对应化合物</li>
+        </ul>
+        <div class="note-math">
+          \[\mathrm{d}U=T\,\mathrm{d}S-p\,\mathrm{d}V,\qquad \mathrm{d}G=-S\,\mathrm{d}T+V\,\mathrm{d}p\]
+          \[F=C-\varPhi+2\ \xrightarrow{\text{恒压}}\ F=C-\varPhi+1\]
+          \[\frac{\mathrm{d}p}{\mathrm{d}T}=\frac{\Delta H}{T\,\Delta V}\]
+          \[A^{\alpha}=\frac{x_B^{\beta}-x_B}{x_B^{\beta}-x_B^{\alpha}},\qquad A^{\beta}=\frac{x_B-x_B^{\alpha}}{x_B^{\beta}-x_B^{\alpha}}\]
+        </div>
+      </section>
+
+      <section class="note-card" id="n2">
+        <div class="note-head">
+          <span class="note-num">02</span>
+          <h2>二元三相平衡、中间相与 Fe–Fe₃C 相图</h2>
+          <span class="note-src">相图2 · 33 页</span>
+        </div>
+        <ul class="note-points">
+          <li>二元三相平衡 F=0：一条<b>恒温水平线</b>上的三个成分点；三相区必与三个两相区相连</li>
+          <li><b>相区邻接法则</b>：相邻相区相数差必为 1；相界线外延必进两相区，不进单相区</li>
+          <li>三相反应两类：<em>共晶型"一变二"</em>（共晶、共析、偏晶、熔晶）；<em>包晶型"二变一"</em>（包晶、包析、综晶）</li>
+          <li>中间相：溶解度极小 → 线性化合物（图上垂直线）</li>
+          <li><b>同分熔化</b>化合物：稳定、有固定熔点，对应相图最高点；<b>异分熔化</b>化合物：未熔先分解，对应包晶反应</li>
+          <li>二级相变（有序-无序、顺磁-铁磁）：两相成分相同，仅一条线分隔，无两相区</li>
+          <li>Fe–Fe₃C 亚稳相图三个相：铁素体（bcc，室温溶碳 0.008%）、奥氏体（fcc，最大 2.11%）、渗碳体 Fe₃C（6.69%C，亚稳）</li>
+          <li>4.3%C 共晶 → <b>莱氏体</b>；0.76%C 共析 → <b>珠光体</b></li>
+          <li>相 = 结构成分均匀的部分；组织 = 相的结合形态；相与组织的相对量都用杠杆定律分段算</li>
+        </ul>
+        <div class="note-math">
+          \[R'=R-D^{-}-D^{+}\]
+          \[\text{共晶：}L\to\alpha+\beta;\quad \text{共析：}\gamma\to\alpha+\beta;\quad \text{包晶：}L+\alpha\to\beta\]
+        </div>
+      </section>
+
+      <section class="note-card" id="n3">
+        <div class="note-head">
+          <span class="note-num">03</span>
+          <h2>三元相图成分表示与空间结构</h2>
+          <span class="note-src">相图3 · 34 页</span>
+        </div>
+        <ul class="note-points">
+          <li>三元恒压相律 F=4−Φ，最多四相平衡</li>
+          <li>成分用等边 <b>Gibbs 三角形</b>：平行某边的线 = 等元线（对顶组元含量相同）；过顶点的线 = 等比线（另两组元含量比不变）</li>
+          <li>三相相对量：<b>重心规则</b>（两次杠杆或面积比）</li>
+          <li>单相区：三维体积（F=3）</li>
+          <li>两相区：一对共轭面围成（F=2）；水平连接线两端为平衡相成分；<em>连接线不能相交</em>（否则四相平衡，违反相律）</li>
+          <li>三相区：三根单变量线两两成面，围成曲边三棱柱（F=1）</li>
+          <li><b>恒温截面</b>：三相区为直边三角形，可用重心规则；连接线须实验测定</li>
+          <li><b>垂直截面</b>：一般不能定平衡相成分；三相区呈曲边三角形——顶点朝上共晶型，朝下包晶型</li>
+          <li>三相反应判据：中间相线<em>高于</em>两侧 → 共晶型；<em>低于</em>两侧 → 包晶型</li>
+          <li>投影图判别：过液相点作切线，交两固相点连线为共晶，交延长线为包晶</li>
+          <li>邻接：三相区与单相区线接触，与两相区面接触</li>
+        </ul>
+        <div class="note-math">
+          \[F=4-\varPhi\]
+          \[\text{共晶型：}R\to Q+U;\qquad \text{包晶型：}Q+R\to U\]
+        </div>
+      </section>
+
+      <section class="note-card" id="n4">
+        <div class="note-head">
+          <span class="note-num">04</span>
+          <h2>三元四相平衡</h2>
+          <span class="note-src">相图4 · 39 页</span>
+        </div>
+        <ul class="note-points">
+          <li>四相平衡 F=0：<b>等温面</b>上四个固定成分点构成四相平面；各相相对量不确定</li>
+          <li>邻接关系：与 4 个单相区<em>点接触</em>；四点两两连成 6 条连接线 → 与 6 个两相区<em>线接触</em>；三三连成 4 个三角形 → 与 4 个三相区<em>面接触</em></li>
+          <li>每个相点连 3 根单变量线，线的走向决定反应类型</li>
+          <li><b>第一类</b>（高温 3 个三相区、低温 1 个）：三元共晶；中间相点三根线全从高温来</li>
+          <li><b>第二类</b>（高温 2 个、低温 2 个）：过渡型反应</li>
+          <li><b>第三类</b>（高温 1 个、低温 3 个）：三元包晶；中心相点三根线全往低温去</li>
+          <li>判别：垂直截面截全四个三相区即可定反应类型；也可用液相面投影图</li>
+          <li>低温侧三相区中的相即生成相</li>
+        </ul>
+        <div class="note-math">
+          \[\text{Ⅰ（3上1下）：}R\to U+V+Q\]
+          \[\text{Ⅱ（2上2下）：}R+Q\to U+V\]
+          \[\text{Ⅲ（1上3下）：}R+U+Q\to V\]
+        </div>
+      </section>
+
+      <section class="note-card" id="n5">
+        <div class="note-head">
+          <span class="note-num">05</span>
+          <h2>相图热力学与计算相图</h2>
+          <span class="note-src">相图5 · 24 页</span>
+        </div>
+        <ul class="note-points">
+          <li>相平衡判据①：体系总摩尔 Gibbs 自由能<b>最小</b>（仅稳定平衡）</li>
+          <li>相平衡判据②：各组元在各相<b>化学势相等</b>（亚稳平衡也满足）</li>
+          <li>化学势用活度表达；理想溶体活度系数为 1</li>
+          <li>理想溶体混合自由能恒负，两端斜率趋于负无穷 → 两组元必有微量互溶</li>
+          <li><b>规则溶体模型</b>：混合熵同理想溶体；超额自由能正比于两组元成分之积</li>
+          <li>交互作用参数 Ω 由最近邻结合能（互换能）决定：Ω&gt;0 同类偏聚，Ω&lt;0 异类结合</li>
+          <li><b>切线法</b>求化学势：Gm–x 曲线切线在两端纵轴的截距即两组元化学势</li>
+          <li><b>公切线法则</b>：两相自由能曲线公切线的切点 = 平衡成分；逐温度作公切线即构造相图</li>
+          <li>Ω&lt;0 且液相自由能更低 → 最低共同点；Ω&gt;0 足够大 → 溶解度间隙；间隙临界温度高于固相线最低点 → 共晶</li>
+          <li><b>CALPHAD</b>：由实测相图提取热力学参数，按 G 最小或化学势相等数值求解；可预测多元系与亚稳相</li>
+        </ul>
+        <div class="note-math">
+          \[\mu_i=G_i^{*}+RT\ln(\gamma_i x_i)\]
+          \[\Delta G_m^{\mathrm{I}}=RT\,(x_A\ln x_A+x_B\ln x_B)\]
+          \[G_m^{\mathrm{E}}=\varOmega\,x_A x_B,\qquad \varOmega=Zn_0\Big[u_{AB}-\tfrac{1}{2}(u_{AA}+u_{BB})\Big]\]
+        </div>
+      </section>
+
+      <section class="note-card" id="n6">
+        <div class="note-head">
+          <span class="note-num">06</span>
+          <h2>Fick 定律与扩散方程的解</h2>
+          <span class="note-src">扩散1st · 30 页</span>
+        </div>
+        <ul class="note-points">
+          <li>固体中扩散是唯一传质方式；不可逆熵增过程；根本驱动力是<b>化学势梯度</b></li>
+          <li><b>Fick 第一定律</b>（稳态）：流量正比于浓度梯度，负号表示顺梯度下降方向</li>
+          <li>第一定律代入物质守恒 → <b>第二定律</b>（非稳态）；D 为常数时化为线性方程</li>
+          <li>稳态薄板：浓度线性分布，J 处处相等；测 J 可反求 D</li>
+          <li>稳态圆管壁：浓度按对数分布（轴对称）</li>
+          <li>D 随浓度变化：<b>Boltzmann 代换</b> λ=x/√t，偏微分方程化常微分方程，得积分通解（数值求解）</li>
+          <li>D 为常数：半无限扩散偶 → <b>误差函数解</b>；渗碳（表面浓度 Cs 恒定）套用同一解</li>
+          <li>误差函数性质：erf(0)=0，erf(∞)=1，奇对称，可查表</li>
+          <li>渗入总量正比于 √(Dt)</li>
+          <li><em>抛物线规律</em>：同一浓度对应同一 β，故 x∝√t——深度加倍，时间四倍</li>
+        </ul>
+        <div class="note-math">
+          \[J=-D\frac{\partial C}{\partial x},\qquad \frac{\partial C}{\partial t}=\frac{\partial}{\partial x}\Big(D\frac{\partial C}{\partial x}\Big)\ \xrightarrow{D=\text{const}}\ \frac{\partial C}{\partial t}=D\frac{\partial^2 C}{\partial x^2}\]
+          \[C(x,t)=C_s-(C_s-C_0)\,\mathrm{erf}\!\Big(\frac{x}{2\sqrt{Dt}}\Big),\qquad \mathrm{erf}(\beta)=\frac{2}{\sqrt{\pi}}\int_0^{\beta}e^{-\zeta^2}\mathrm{d}\zeta\]
+          \[Q(t)=\frac{2}{\sqrt{\pi}}(C_s-C_0)\sqrt{Dt},\qquad x=k\sqrt{t}\]
+        </div>
+      </section>
+
+      <section class="note-card" id="n7">
+        <div class="note-head">
+          <span class="note-num">07</span>
+          <h2>扩散机制与微观理论</h2>
+          <span class="note-src">扩散2nd · 17 页</span>
+        </div>
+        <ul class="note-points">
+          <li>三种机制：<b>间隙</b>（间隙固溶体）、<b>空位</b>（置换固溶体）、换位（被 Kirkendall 实验否定）</li>
+          <li>相邻晶面跳跃模型导出 D=d²Γ/6（假设：立方系、跳跃随机）</li>
+          <li><b>随机行走</b>：n 步后均方位移 = nr² = 6Dt；√(Dt) 是宏观扩散距离的量度</li>
+          <li>原子实际路程 nr 远大于净位移（宏观 1 mm，实际走几公里）</li>
+          <li><b>相关效应</b>：空位机制跳回原位几率最大，前后跳跃不独立；相关系数 f₀ 修正，fcc 约 0.78</li>
+          <li>稀间隙固溶体无相关效应，f₀=1</li>
+          <li>跳跃频率 Γ=ZPω：Z 配位数，P 邻位可接纳几率，ω 跳离频率（ν 为振动频率，ΔGm 为迁移激活自由能）</li>
+          <li>间隙扩散：P≈1，激活能只含<b>迁移焓</b></li>
+          <li>空位扩散：P=空位浓度 x_v，激活能 = <b>形成焓 + 迁移焓</b>；D₀ 含形成熵</li>
+          <li>经验 <b>Arrhenius 式</b>：D₀ 频率因子，Q 扩散激活能</li>
+          <li>淬火保留过饱和空位 → 低温初期 D 偏大，随空位湮灭恢复正常</li>
+        </ul>
+        <div class="note-math">
+          \[D=\frac{1}{6}d^2\varGamma,\qquad \overline{R_n^2}=nr^2=6Dt,\qquad f_0=\frac{D_{\mathrm{act}}}{D_{\mathrm{ran}}}\approx\frac{Z-1}{Z+1}\]
+          \[\varGamma=ZP\omega,\qquad \omega=\nu\exp\!\Big(-\frac{\Delta G_m}{kT}\Big),\qquad x_v=\exp\!\Big(-\frac{\Delta G_f}{kT}\Big)\]
+          \[D=D_0\exp\!\Big(-\frac{Q}{kT}\Big),\qquad Q_{\text{间隙}}=\Delta H_m,\quad Q_{\text{空位}}=\Delta H_f+\Delta H_m\]
+        </div>
+      </section>
+
+      <section class="note-card" id="n8">
+        <div class="note-head">
+          <span class="note-num">08</span>
+          <h2>Kirkendall 效应、互扩散与影响因素</h2>
+          <span class="note-src">扩散-3rd · 34 页</span>
+        </div>
+        <ul class="note-points">
+          <li><b>Kirkendall 实验</b>：Cu/黄铜扩散偶界面钼丝移向富 Zn 侧，位移∝√t</li>
+          <li>原因：Zn 比 Cu 扩散快，原子不等量交换 → <em>证明空位机制</em></li>
+          <li>两种坐标架：实验架（观察者静止）流量 J⁰；点阵架（惰性标志物）流量 J；两者差整体漂移项</li>
+          <li>点阵漂移速度由净原子流决定，方向与总流量相反</li>
+          <li><b>禀性扩散系数</b> D_A、D_B：在点阵架中定义，各组元各有一个</li>
+          <li><b>互扩散系数</b>（Darken 方程）：实验架中描述整体均匀化</li>
+          <li><b>热力学因子</b> φ：联系禀性系数与自扩散系数；极稀溶液 φ≈1</li>
+          <li>自扩散系数 D*：同位素示踪测量</li>
+          <li><em>短路扩散</em>：D_表面 &gt; D_晶界 &gt; D_晶内；低温、细晶时晶界扩散主导</li>
+          <li>间隙溶质：扩散快、浓度低 → 两坐标架重合，D 可视为常数</li>
+          <li>温度：lnD 对 1/T 作图为直线，斜率 −Q/k；Q 反映键强，经验 Q≈0.14T_m</li>
+          <li>压力：经激活体积起作用，凝聚态影响小</li>
+        </ul>
+        <div class="note-math">
+          \[J_i^{0}=J_i+C_i v,\qquad v=-\frac{J_A+J_B}{C}\]
+          \[\tilde{D}=x_B D_A+x_A D_B,\qquad D_B=D_B^{*}\,\phi,\qquad \phi=1+\frac{\mathrm{d}\ln\gamma_B}{\mathrm{d}\ln x_B}\]
+          \[\ln D=\ln D_0-\frac{Q}{k}\cdot\frac{1}{T}\]
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>课件版权归北京大学材料科学与工程学院及授课教师所有，本站仅作个人学习索引。</p>
+    <p class="footer-meta">材料科学基础（上）· 2026 秋 · 相图与扩散要点笔记 8 讲</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.notes-toc-card a'));
+  var cards = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function mark(){
+    var idx = 0, y = window.scrollY + 120;
+    cards.forEach(function(c,i){ if(c && c.offsetTop <= y) idx = i; });
+    links.forEach(function(a,i){ a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', mark, {passive:true});
+  mark();
+})();
+</script>
+</body>
+</html>

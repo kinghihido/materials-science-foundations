@@ -1,0 +1,98 @@
+/* =========================================================
+   材料科学基础 · 要点笔记（相图与扩散）
+   ========================================================= */
+body.notes-body{background:var(--bg)}
+.notes-topbar{background:linear-gradient(180deg,rgba(10,12,14,.94),rgba(10,12,14,.72) 70%,rgba(10,12,14,.4));border-bottom:1px solid var(--line)}
+.topnav a.on{color:var(--brass-2);background:rgba(216,166,87,.1)}
+
+/* ================= hero ================= */
+.notes-hero{position:relative;padding:130px 0 56px;overflow:hidden}
+.notes-hero-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(ellipse 55% 60% at 80% 20%,rgba(216,166,87,.1),transparent 70%),
+    radial-gradient(ellipse 45% 45% at 10% 85%,rgba(95,179,161,.06),transparent 70%),
+    linear-gradient(rgba(216,166,87,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(216,166,87,.045) 1px,transparent 1px);
+  background-size:auto,auto,84px 84px,84px 84px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 55% 35%,#000 25%,transparent 80%);
+  mask-image:radial-gradient(ellipse 90% 80% at 55% 35%,#000 25%,transparent 80%);
+}
+.notes-hero-inner{position:relative}
+.notes-hero h1{
+  font-family:var(--font-display);font-weight:600;
+  font-size:clamp(38px,5.2vw,64px);line-height:1.1;letter-spacing:-.01em;
+  margin:16px 0 20px;
+}
+.notes-hero h1 span{color:var(--brass);text-shadow:0 0 60px rgba(216,166,87,.25)}
+.notes-hero .lede{max-width:640px}
+.notes-stats{display:flex;gap:40px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px;margin-top:30px;max-width:640px}
+.notes-stats div{display:flex;flex-direction:column-reverse;gap:2px}
+.notes-stats dt{font-size:11px;letter-spacing:.16em;color:var(--ink-faint);text-transform:uppercase}
+.notes-stats dd{font-family:var(--font-display);font-size:24px;line-height:1.2}
+.notes-stats dd b{font-weight:600}
+.notes-stats dd span{font-family:var(--font-body);font-size:12px;color:var(--ink-faint);margin-left:6px}
+
+/* ================= layout ================= */
+.notes-layout{display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:start;padding-bottom:90px}
+.notes-toc{position:sticky;top:84px}
+.notes-toc-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 14px}
+.notes-toc-card .kicker{padding:0 8px 10px}
+.notes-toc-card ol{list-style:none;display:flex;flex-direction:column;gap:2px}
+.notes-toc-card a{
+  display:flex;align-items:baseline;gap:9px;padding:7px 9px;border-radius:9px;
+  font-size:13px;color:var(--ink-dim);transition:.18s;line-height:1.45;
+}
+.notes-toc-card a i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink-faint);flex:0 0 auto}
+.notes-toc-card a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.notes-toc-card a.on{color:var(--brass-2);background:rgba(216,166,87,.1)}
+.notes-toc-card a.on i{color:var(--brass)}
+.notes-toc-group{font-size:10.5px;letter-spacing:.2em;color:var(--ink-faint);text-transform:uppercase;padding:12px 9px 4px}
+
+/* ================= section cards ================= */
+.notes-sections{display:flex;flex-direction:column;gap:26px;min-width:0}
+.note-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:30px 34px 26px;scroll-margin-top:84px;
+}
+.note-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
+.note-num{
+  font-family:var(--font-display);font-size:30px;font-weight:600;color:var(--brass);
+  line-height:1;flex:0 0 auto;
+}
+.note-head h2{font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:.02em;line-height:1.4}
+.note-src{font-size:11.5px;color:var(--ink-faint);font-family:var(--mono);margin-left:auto}
+.note-points{list-style:none;display:flex;flex-direction:column;gap:9px}
+.note-points li{
+  position:relative;padding-left:22px;font-size:14.5px;line-height:1.8;color:var(--ink);
+}
+.note-points li::before{
+  content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:2px;
+  background:var(--brass);opacity:.75;transform:rotate(45deg);
+}
+.note-points li b{color:var(--brass-2);font-weight:600}
+.note-points li em{font-style:normal;color:var(--teal)}
+.note-math{
+  margin:18px 0 4px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;
+  background:var(--bg-2);overflow-x:auto;
+}
+.note-math mjx-container{margin:.35em 0 !important;color:var(--ink)}
+.note-math mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+
+/* ================= footer ================= */
+.notes-body .site-footer{border-top:1px solid var(--line)}
+
+/* ================= responsive ================= */
+@media (max-width:960px){
+  .notes-layout{grid-template-columns:1fr}
+  .notes-toc{position:static}
+  .notes-toc-card ol{flex-direction:row;flex-wrap:wrap}
+  .notes-toc-group{width:100%}
+  .note-card{padding:24px 20px 20px}
+  .note-src{margin-left:0;width:100%}
+}
+@media (max-width:640px){
+  .notes-hero{padding:110px 0 40px}
+  .notes-stats{gap:24px}
+  .topnav{display:none}
+}
