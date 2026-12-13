@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>系统精学 · 相图与扩散 · 材料科学基础</title>
+<meta name="description" content="材料科学基础相图五讲与扩散三讲系统精学：252 页课件逐页图文精讲，每讲分三个部分，关键推导完整展开，部分自测提交后解锁下一部分。">
+<meta property="og:title" content="系统精学 · 相图与扩散 · 材料科学基础">
+<meta property="og:description" content="252 页逐页图文精讲 + 24 个部分 + 144 道分部自测，做完一部分才解锁下一部分。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kinghihido.github.io/materials-science-foundations/learn.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/learn.css">
+</head>
+<body class="learn-body">
+<header class="topbar learn-topbar">
+  <a class="brand" href="index.html" aria-label="材料科学基础 课件放映室">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 5 42 14.5v19L24 43 6 33.5v-19L24 5Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M6 14.5 24 24l18-9.5M24 24v19" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+      <circle cx="24" cy="24" r="2.6" fill="currentColor"/>
+      <circle cx="6" cy="14.5" r="2" fill="currentColor" opacity=".8"/>
+      <circle cx="42" cy="14.5" r="2" fill="currentColor" opacity=".8"/>
+      <circle cx="24" cy="43" r="2" fill="currentColor" opacity=".8"/>
+    </svg>
+    <span class="brand-text"><b>材料科学基础</b><i>系统精学</i></span>
+  </a>
+  <nav class="topnav">
+    <a href="index.html#chapters">章节目录</a>
+    <a href="viewer.html#/00/1">课件放映</a>
+    <a href="quiz.html">章节自测</a>
+    <a href="notes.html">要点笔记</a>
+    <a class="on" href="learn.html" aria-current="page">系统精学</a>
+  </nav>
+  <a class="gh-link" href="https://github.com/kinghihido/materials-science-foundations" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+</header>
+
+<main>
+  <section class="learn-hero">
+    <div class="learn-hero-bg" aria-hidden="true"></div>
+    <div class="wrap learn-hero-inner">
+      <p class="kicker">Guided Study · Phase Diagrams &amp; Diffusion</p>
+      <h1>相图与扩散<br><span>系统精学</span></h1>
+      <p class="lede">八讲课件、<b>252 页逐页图文精讲</b>：左边是原课件页，右边是讲解——关键概念掰开讲、公式推导逐行写、配图对照着看。每讲划成三个部分，<b>做完一部分的自测题才解锁下一部分</b>，进度保存在本机。</p>
+      <div class="learn-how">
+        <div><b>① 逐页读</b><span>每页课件配讲解：这页在说什么、为什么、和前后页怎么接。关键页附完整推导与通俗类比。</span></div>
+        <div><b>② 分部测</b><span>每个部分末尾 6 道单选，覆盖该部分全部关键点；提交后逐题解析，标出对错。</span></div>
+        <div><b>③ 解锁前进</b><span>全部作答并提交即解锁下一部分。答错不影响解锁，但解析会告诉你坑在哪，可重做。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="learn-module">
+    <div class="wrap">
+      <div class="learn-module-head"><h2>模块一 · 相图</h2><p>第 5 章 · 五讲 · 从热力学基本方程到三元四相平衡与相图计算</p></div>
+      <div class="lecture-grid" id="gridPD"></div>
+    </div>
+  </section>
+
+  <section class="learn-module">
+    <div class="wrap">
+      <div class="learn-module-head"><h2>模块二 · 固体中的扩散</h2><p>三讲 · 从 Fick 定律到微观机制、Kirkendall 效应与互扩散</p></div>
+      <div class="lecture-grid" id="gridDF"></div>
+      <p class="learn-reset">进度保存在本机浏览器。<button type="button" id="resetProgress">清空全部学习进度</button></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>课件版权归北京大学材料科学与工程学院及授课教师所有，本站仅作个人学习索引。</p>
+    <p class="footer-meta">材料科学基础（上）· 2026 秋 · 系统精学 8 讲 252 页</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var LECTURES = [
+    {id:'xt1', num:'相图 · 第一讲', title:'热力学基础、相律与二元匀晶相图', desc:'基本方程与强度量、Gibbs-Duhem、相律、单元 p-T 图与 Clapeyron 方程、匀晶两相区与杠杆定律。', pages:41, parts:3, quiz:18, grid:'gridPD'},
+    {id:'xt2', num:'相图 · 第二讲', title:'二元三相平衡、中间相与 Fe–Fe₃C 相图', desc:'三相水平线与邻接法则、六类三相反应、同分/异分熔化、二级相变、铁碳相图拆解与杠杆定律计算。', pages:33, parts:3, quiz:18, grid:'gridPD'},
+    {id:'xt3', num:'相图 · 第三讲', title:'三元相图成分表示与空间结构', desc:'Gibbs 三角形、等元线等比线、重心规则、单/两/三相区空间结构、恒温与垂直截面、投影图判反应。', pages:34, parts:3, quiz:18, grid:'gridPD'},
+    {id:'xt4', num:'相图 · 第四讲', title:'三元四相平衡与三类四相反应', desc:'四相平面邻接关系、三类四相反应的相线走向特征、恒温/垂直截面判别、含一个四相区的相图构造。', pages:39, parts:3, quiz:18, grid:'gridPD'},
+    {id:'xt5', num:'相图 · 第五讲', title:'相图热力学与计算相图', desc:'相平衡判据、理想/规则溶体自由能、切线法与公切线构造相图、溶解度间隙与共晶的热力学起源、CALPHAD。', pages:24, parts:3, quiz:18, grid:'gridPD'},
+    {id:'ks1', num:'扩散 · 第一讲', title:'Fick 定律与扩散方程的解', desc:'唯象理论与驱动力、Fick 两定律、稳态薄板/管壁解、Boltzmann 代换、误差函数解与抛物线规律。', pages:30, parts:3, quiz:18, grid:'gridDF'},
+    {id:'ks2', num:'扩散 · 第二讲', title:'扩散机制与微观理论', desc:'间隙/空位/换位机制、D 与跳跃频率、随机行走与 √(Dt)、相关效应、激活能构成与 Arrhenius 关系。', pages:17, parts:3, quiz:18, grid:'gridDF'},
+    {id:'ks3', num:'扩散 · 第三讲', title:'Kirkendall 效应、互扩散与影响因素', desc:'标志物漂移与空位机制证据、两种坐标架、禀性/互扩散系数与 Darken 方程、热力学因子、短路扩散与温度压力影响。', pages:34, parts:3, quiz:18, grid:'gridDF'}
+  ];
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem('msf.learn.v1')) || {}; } catch(e){}
+  LECTURES.forEach(function(L){
+    var s = state[L.id] || {};
+    var open = (s.open || s.done || []).filter(Boolean).length;
+    var done = (s.done || []).filter(Boolean).length;
+    var n = Math.max(open, done);
+    var pct = Math.round(n / L.parts * 100);
+    var card = document.createElement('a');
+    card.className = 'lecture-card';
+    card.href = 'lesson.html?id=' + L.id;
+    card.innerHTML =
+      '<span class="lc-num">' + L.num + '</span>' +
+      '<h3>' + L.title + '</h3>' +
+      '<p>' + L.desc + '</p>' +
+      '<div class="lc-meta"><span>' + L.pages + ' 页</span><span>' + L.parts + ' 部分</span><span>' + L.quiz + ' 题</span></div>' +
+      '<div class="lc-progress"><i style="width:' + pct + '%"></i></div>' +
+      '<span class="lc-state' + (n === L.parts ? ' done' : '') + '">' + (n === L.parts ? '已完成全部部分' : (n ? '已解锁 ' + n + '/' + L.parts + ' 部分' : '未开始 · 从部分 1 进入')) + '</span>';
+    document.getElementById(L.grid).appendChild(card);
+  });
+  document.getElementById('resetProgress').addEventListener('click', function(){
+    if (confirm('确定清空八讲的全部学习进度与自测记录？')) {
+      localStorage.removeItem('msf.learn.v1');
+      location.reload();
+    }
+  });
+})();
+</script>
+</body>
+</html>
