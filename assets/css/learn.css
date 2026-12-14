@@ -172,3 +172,6 @@ body.learn-body{background:var(--bg)}
 .pb-text figure.sketch img{width:100%;height:auto;display:block}
 .pb-text figure.sketch figcaption{margin-top:9px;font-size:12px;color:var(--ink-faint);line-height:1.75}
 .pb-text figure.sketch sub,.pb-text figure.sketch sup{font-size:.72em}
+.pb-text ul{margin:8px 0;padding-left:20px;display:flex;flex-direction:column;gap:7px}
+.pb-text li{line-height:1.75;font-size:14px}
+.pb-text li::marker{color:var(--brass-2)}
